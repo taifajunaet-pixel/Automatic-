@@ -1,0 +1,6 @@
+{
+  "name": "TubePipe Studio",
+  "description": "Automated YouTube upload CI/CD pipeline builder, GitHub Actions YAML repair & audit console, Python upload script generator, and release queue simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
