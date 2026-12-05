@@ -57,6 +57,7 @@ test('generatePythonUploadScript builds resumable upload code with OAuth refresh
   assert.ok(py.includes('CHUNK_SIZE = 8 * 1024 * 1024'));
   assert.ok(py.includes('YOUTUBE_REFRESH_TOKEN'));
   assert.ok(py.includes('youtube.thumbnails().set'));
+  assert.ok(py.indexOf('if dry_run:') < py.indexOf('raise FileNotFoundError'));
 });
 
 test('validateVideoRelease enforces title, tag limits, and video file extension', () => {

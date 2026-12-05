@@ -425,9 +425,6 @@ def resumable_upload(insert_request, max_retries: int = 5) -> str:
 
 def upload_release(youtube, release: dict, dry_run: bool = False) -> None:
     video_path = Path(release["filePath"])
-    if not video_path.exists():
-        raise FileNotFoundError(f"Video file not found: {video_path}")
-
     body = {
         "snippet": {
             "title": release["title"][:100],
@@ -445,8 +442,12 @@ def upload_release(youtube, release: dict, dry_run: bool = False) -> None:
         body["status"]["publishAt"] = release["scheduledAt"]
 
     if dry_run:
-        print(f"[DRY RUN] Verified payload for: {body['snippet']['title']}")
+        file_state = "found" if video_path.exists() else "pending-binary"
+        print(f"[DRY RUN] Verified payload for: {body['snippet']['title']} (file={video_path}, status={file_state})")
         return
+
+    if not video_path.exists():
+        raise FileNotFoundError(f"Video file not found: {video_path}")
 
     media = MediaFileUpload(
         str(video_path),

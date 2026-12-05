@@ -396,8 +396,8 @@ echo "Generated TubePipe Studio files cleanly."
               className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-300 hover:bg-slate-50 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Play className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="sm:hidden">Simulate</span>
-              <span className="hidden sm:inline">Simulate CI Run</span>
+              <span className="sm:hidden">Run</span>
+              <span className="hidden sm:inline">Run Workflow</span>
             </button>
             <button
               type="button"
@@ -474,6 +474,8 @@ echo "Generated TubePipe Studio files cleanly."
       {simTargetRelease !== undefined && (
         <SimulationModal
           config={config}
+          workflowYaml={generatedYaml}
+          releases={releases}
           targetRelease={simTargetRelease}
           onClose={() => setSimTargetRelease(undefined)}
           onSwitchToOAuthAndRetry={() => {
